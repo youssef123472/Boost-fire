@@ -2,251 +2,96 @@
 <html lang="ar">
 <head>
 <meta charset="UTF-8">
-<title>Social Boost</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BoostFire</title>
 <style>
-
-*{
-box-sizing:border-box;
-font-family:Arial;
-}
-
 body{
-margin:0;
-background:linear-gradient(120deg,#0f2027,#203a43,#2c5364);
-color:white;
-text-align:center;
-overflow-x:hidden;
+  margin:0;
+  font-family:Arial;
+  background:#0b1a24;
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
 }
-
-.bg{
-position:fixed;
-width:100%;
-height:100%;
-z-index:-1;
+header{
+  font-size:40px;
+  padding:30px;
+  background:linear-gradient(90deg,#00ffe7,#00b7ff);
+  -webkit-background-clip:text;
+  color:transparent;
 }
-
-.circle{
-position:absolute;
-border-radius:50%;
-background:rgba(255,255,255,0.05);
-animation:move 15s infinite linear;
-}
-
-.circle:nth-child(1){
-width:200px;
-height:200px;
-top:10%;
-left:5%;
-}
-
-.circle:nth-child(2){
-width:150px;
-height:150px;
-bottom:15%;
-right:10%;
-}
-
-.circle:nth-child(3){
-width:250px;
-height:250px;
-top:40%;
-right:30%;
-}
-
-@keyframes move{
-0%{transform:translateY(0)}
-50%{transform:translateY(-30px)}
-100%{transform:translateY(0)}
-}
-
-.container{
-width:90%;
-max-width:600px;
-margin:auto;
-margin-top:60px;
-background:rgba(255,255,255,0.05);
-padding:35px;
-border-radius:20px;
-backdrop-filter:blur(10px);
-box-shadow:0 0 40px rgba(0,0,0,0.5);
-}
-
-h1{
-font-size:35px;
-background:linear-gradient(90deg,#00ffe7,#00b7ff);
--webkit-background-clip:text;
-color:transparent;
-margin-bottom:30px;
-}
-
-select,input{
-width:90%;
-padding:14px;
-margin:10px;
-border-radius:10px;
-border:none;
-font-size:16px;
-}
-
-button{
-padding:15px 35px;
-border:none;
-border-radius:12px;
-background:linear-gradient(90deg,#25D366,#1ebe5d);
-font-size:18px;
-cursor:pointer;
-color:white;
-transition:0.3s;
-}
-
-button:hover{
-transform:scale(1.05);
-}
-
-.note{
-margin-top:25px;
-font-size:14px;
-opacity:0.85;
-}
-
+.container{width:90%;max-width:900px;margin:auto;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin:20px 0;}
+.card{padding:25px;border-radius:15px;background:rgba(255,255,255,0.05);cursor:pointer;transition:0.3s;}
+.card:hover{transform:scale(1.08);box-shadow:0 0 20px #00ffe7;}
+.selected{background:linear-gradient(90deg,#00ffe7,#00b7ff);color:black;}
+input{width:90%;padding:14px;border-radius:12px;border:none;margin:15px;font-size:16px;}
+button{padding:15px 40px;border:none;border-radius:12px;background:linear-gradient(90deg,#25D366,#1ebe5d);color:white;font-size:20px;cursor:pointer;transition:0.3s;}
+button:hover{transform:scale(1.1);}
+.price{font-size:24px;margin:20px;color:#00ff9d;}
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;}
+.review{background:rgba(255,255,255,0.05);padding:20px;border-radius:12px;}
+.stars{color:gold;}
+.faq{margin-top:50px;text-align:left;}
+.faq-item{background:rgba(255,255,255,0.05);padding:15px;border-radius:10px;margin-bottom:10px;}
+#loading{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#000c;align-items:center;justify-content:center;font-size:30px;z-index:999;}
+.star{position:fixed;width:3px;height:3px;background:white;opacity:0.7;animation:twinkle 2s infinite alternate;}
+@keyframes twinkle{from{opacity:0.2}to{opacity:1}}
+.whatsapp{position:fixed;bottom:20px;right:20px;background:#25D366;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;box-shadow:0 0 15px rgba(0,0,0,0.4);}
 </style>
 </head>
-
 <body>
-
-<div class="bg">
-<div class="circle"></div>
-<div class="circle"></div>
-<div class="circle"></div>
-</div>
-
+<header>BoostFire 🚀</header>
 <div class="container">
-
-<h1>Social Boost</h1>
-
-<select id="platform">
-<option value="">اختار المنصة</option>
-<option value="TikTok">TikTok</option>
-<option value="Facebook">Facebook</option>
-</select>
-
-<select id="service">
-<option value="">اختار نوع الخدمة</option>
-</select>
-
-<input id="link" placeholder="ادخل الرابط">
-
-<select id="amount">
-<option value="">اختار العدد</option>
-</select>
-
-<br><br>
-
-<button onclick="send()">ارسال الطلب عبر واتساب</button>
-
-<div class="note">
-
-✨ جميع الخدمات حقيقية 100%  
-⚡ تنفيذ الطلب خلال 5 دقائق الى 24 ساعة  
-
+<h2>اختار المنصة</h2>
+<div class="grid" id="platform">
+<div class="card" onclick="selectPlatform('TikTok',this)">TikTok</div>
+<div class="card" onclick="selectPlatform('Facebook',this)">Facebook</div>
 </div>
-
+<h2>اختار الخدمة</h2>
+<div class="grid" id="services"></div>
+<h2>الرابط</h2>
+<input id="link" placeholder="الصق الرابط هنا">
+<h2>العدد</h2>
+<div class="grid" id="amounts"></div>
+<div class="price" id="price">السعر: --</div>
+<button onclick="send()">ارسال الطلب واتساب</button>
 </div>
-
+<div class="container">
+<h2>آراء العملاء</h2>
+<div class="review-grid">
+<div class="review"><div class="stars">★★★★★</div>وصلني المتابعين بسرعة</div>
+<div class="review"><div class="stars">★★★★★</div>أفضل خدمة جربتها</div>
+<div class="review"><div class="stars">★★★★★</div>الخدمة آمنة وحقيقية</div>
+</div>
+</div>
+<div class="container faq">
+<h2>الأسئلة الشائعة</h2>
+<div class="faq-item">هل الخدمات حقيقية؟ نعم جميع الخدمات حقيقية 100%.</div>
+<div class="faq-item">كم وقت تنفيذ الطلب؟ من 5 دقائق إلى 24 ساعة.</div>
+<div class="faq-item">هل الحساب ممكن يتقفل؟ لا، الخدمات آمنة.</div>
+</div>
+<div class="container" style="margin-top:60px">
+<h2>إحصائيات BoostFire</h2>
+<div style="display:flex;justify-content:center;gap:40px;font-size:22px;margin-top:20px">
+<div><div id="users">0</div>عملاء</div>
+<div><div id="orders">0</div>طلبات</div>
+<div><div id="visits">0</div>زيارات</div>
+</div>
+</div>
+<div class="whatsapp" onclick="send()">💬</div>
+<div id="loading">جارى تجهيز الطلب...</div>
 <script>
-
-const service=document.getElementById("service")
-const amount=document.getElementById("amount")
-
-document.getElementById("platform").onchange=function(){
-
-service.innerHTML=""
-amount.innerHTML=""
-
-if(this.value=="TikTok"){
-
-service.innerHTML=`
-<option>متابعين</option>
-<option>لايكات</option>
-<option>كومنتات</option>
-<option>مفضلة</option>
-`
-
-}
-
-if(this.value=="Facebook"){
-
-service.innerHTML=`
-<option>متابعين</option>
-<option>ريأكت</option>
-`
-
-}
-
-}
-
-service.onchange=function(){
-
-amount.innerHTML=""
-
-if(this.value=="متابعين"){
-
-amount.innerHTML=`
-<option>10</option>
-<option>50</option>
-<option>100</option>
-<option>1000</option>
-`
-
-}
-
-if(this.value=="لايكات" || this.value=="ريأكت"){
-
-amount.innerHTML=`
-<option>50</option>
-<option>100</option>
-<option>1000</option>
-`
-
-}
-
-if(this.value=="كومنتات" || this.value=="مفضلة"){
-
-amount.innerHTML=`
-<option>10</option>
-<option>50</option>
-<option>100</option>
-`
-
-}
-
-}
-
-function send(){
-
-let platform=document.getElementById("platform").value
-let service=document.getElementById("service").value
-let link=document.getElementById("link").value
-let amount=document.getElementById("amount").value
-
-let message=
-`طلب جديد
-
-المنصة: ${platform}
-الخدمة: ${service}
-الرابط: ${link}
-العدد: ${amount}`
-
-let phone="201098251579"
-
-let url=`https://wa.me/${phone}?text=${encodeURIComponent(message)}`
-
-window.open(url)
-
-}
-
+for(let i=0;i<80;i++){
+let s=document.createElement("div");s.className="star";s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";document.body.appendChild(s);}
+let platform="",service="",amount="",price=0;
+function clearSelected(parent){[...parent.children].forEach(c=>c.classList.remove("selected"));}
+function selectPlatform(p,el){platform=p;clearSelected(el.parentNode);el.classList.add("selected");let s=document.getElementById("services");s.innerHTML="";if(p=="TikTok"){s.innerHTML=`<div class="card" onclick="selectService('متابعين',this)">متابعين</div><div class="card" onclick="selectService('لايكات',this)">لايكات</div><div class="card" onclick="selectService('كومنتات',this)">كومنتات</div><div class="card" onclick="selectService('مفضلة',this)">مفضلة</div>`;}if(p=="Facebook"){s.innerHTML=`<div class="card" onclick="selectService('متابعين',this)">متابعين</div><div class="card" onclick="selectService('ريأكت',this)">ريأكت</div>`;}}
+function selectService(srv,el){service=srv;clearSelected(el.parentNode);el.classList.add("selected");let a=document.getElementById("amounts");a.innerHTML="";if(srv=="متابعين"){a.innerHTML=`<div class="card" onclick="setAmount(10,this)">10</div><div class="card" onclick="setAmount(50,this)">50</div><div class="card" onclick="setAmount(100,this)">100</div><div class="card" onclick="setAmount(1000,this)">1000</div>`;}else if(srv=="لايكات"||srv=="ريأكت"){a.innerHTML=`<div class="card" onclick="setAmount(50,this)">50</div><div class="card" onclick="setAmount(100,this)">100</div><div class="card" onclick="setAmount(1000,this)">1000</div>`;}else if(srv=="كومنتات"||srv=="مفضلة"){a.innerHTML=`<div class="card" onclick="setAmount(10,this)">10</div><div class="card" onclick="setAmount(50,this)">50</div><div class="card" onclick="setAmount(100,this)">100</div>`;}}
+function setAmount(a,el){amount=a;clearSelected(el.parentNode);el.classList.add("selected");if(service=="متابعين"){if(a==10)price=5;if(a==50)price=20;if(a==100)price=35;if(a==1000)price=300;}if(service=="لايكات"||service=="ريأكت"){if(a==50)price=5;if(a==100)price=10;if(a==1000)price=90;}if(service=="كومنتات"||service=="مفضلة"){if(a==10)price=10;if(a==50)price=30;if(a==100)price=50;}document.getElementById("price").innerText="السعر: "+price+" جنيه";}
+function send(){let link=document.getElementById("link").value;let msg=`طلب جديد\nالموقع: BoostFire\nالمنصة: ${platform}\nالخدمة: ${service}\nالعدد: ${amount}\nالسعر: ${price} جنيه\nالرابط: ${link}`;let phone="201098251579";document.getElementById("loading").style.display="flex";setTimeout(()=>{let url=`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;window.open(url);document.getElementById("loading").style.display="none";},1500);}
+function animate(id,max){let n=0;let i=setInterval(()=>{n+=Math.ceil(max/50);if(n>=max){n=max;clearInterval(i);}document.getElementById(id).innerText=n;},40);}
+animate("users",1240);animate("orders",3120);animate("visits",18230);
 </script>
-
 </body>
 </html>
